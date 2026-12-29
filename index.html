@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chá de Panela — Davi & Gabi (Set/2027)</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --bg: #faf7f4;
@@ -380,56 +381,47 @@
       syncStatus.className = "sync-status " + (cls || "");
     }
 
-    async function loadFromCloud() {
-      try {
-        setSyncText("Sincronizando com a nuvem...", "loading");
-        const res = await fetch(SUPABASE_URL + "/rest/v1/cha_state?id=eq." + ROW_ID + "&select=data", {
-          headers: {
-            "apikey": SUPABASE_KEY
-          }
-        });
-        if (!res.ok) throw new Error("Erro HTTP " + res.status);
-        const rows = await res.json();
-        if (rows && rows.length > 0 && rows[0].data && Array.isArray(rows[0].data.items)) {
-          state = rows[0].data;
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
-          renderCatalog();
-          renderOrders();
-          if (adminPanel.classList.contains("active")) renderAdminItems();
-          setSyncText("Sincronizado em tempo real ✓", "");
-        } else {
-          await saveToCloud();
-        }
-      } catch (e) {
-        console.error(e);
-        setSyncText("Modo offline (verifique a tabela cha_state no Supabase)", "err");
-      }
-    }
+    const sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    async function saveToCloud() {
+async function loadFromCloud() {
+  try {
+    setSyncText("Sincronizando com a nuvem...", "loading");
+    const { data: rows, error } = await sbClient
+      .from("cha_state")
+      .select("data")
+      .eq("id", ROW_ID)
+      .limit(1);
+    if (error) throw error;
+    if (rows && rows.length > 0 && rows[0].data && Array.isArray(rows[0].data.items)) {
+      state = rows[0].data;
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
-      try {
-        setSyncText("Salvando na nuvem...", "loading");
-        const res = await fetch(SUPABASE_URL + "/rest/v1/cha_state?on_conflict=id", {
-          method: "POST",
-          headers: {
-            "apikey": SUPABASE_KEY,
-            "Content-Type": "application/json",
-            "Prefer": "resolution=merge-duplicates,return=minimal"
-          },
-          body: JSON.stringify({
-            id: ROW_ID,
-            data: state,
-            updated_at: new Date().toISOString()
-          })
-        });
-        if (!res.ok) throw new Error("Erro ao salvar: " + res.status);
-        setSyncText("Salvo na nuvem ✓", "");
-      } catch (e) {
-        console.error(e);
-        setSyncText("Salvo localmente (erro ao sincronizar com Supabase)", "err");
-      }
+      renderCatalog();
+      renderOrders();
+      if (adminPanel.classList.contains("active")) renderAdminItems();
+      setSyncText("Sincronizado em tempo real ✓", "");
+    } else {
+      await saveToCloud();
     }
+  } catch (e) {
+    console.error(e);
+    setSyncText("Modo offline: " + (e.message || "verifique chave e RLS"), "err");
+  }
+}
+
+async function saveToCloud() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+  try {
+    setSyncText("Salvando na nuvem...", "loading");
+    const { error } = await sbClient
+      .from("cha_state")
+      .upsert({ id: ROW_ID, data: state, updated_at: new Date().toISOString() }, { onConflict: "id" });
+    if (error) throw error;
+    setSyncText("Salvo na nuvem ✓", "");
+  } catch (e) {
+    console.error(e);
+    setSyncText("Salvo localmente: " + (e.message || "erro ao sincronizar"), "err");
+  }
+}
 
     function saveState() {
       saveToCloud();
