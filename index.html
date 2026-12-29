@@ -290,10 +290,15 @@
     ];
 
     function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, function(m) {
-        return { "&":"&","<":"<",">":">",'"':""","'":"'" }[m];
-      });
-    }
+  return String(s)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll(String.fromCharCode(34), "&quot;")
+    .replaceAll(String.fromCharCode(39), "&#39;");
+}
+
+
 
     function makeSvgThumb(label, category) {
       const safe = escapeHtml(label);
