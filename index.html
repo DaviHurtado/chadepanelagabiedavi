@@ -259,7 +259,7 @@
     const GROOM_PASS = "240925";
     const STORAGE_KEY = "cha_davi_gabi_sem_precos_v3";
     const SUPABASE_URL = "https://biljwtnwehqeqeiriati.supabase.co";
-    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJpbGp3dG53ZWhxZXFlaXJpYXRpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NjgwNzgsImV4cCI6MjExNDE0NDA3OH0.4DuBlOVC_egkkAn3ChESjR4j2nlbUHwRDmEjrvTD2hM";
+    const SUPABASE_KEY = "sb_publishable_JlR_pVQtLA_UyQWS6UfRuQ_sBmwdJ58";
     const ROW_ID = "main";
 
     const RAW_ITEMS = [
@@ -385,8 +385,7 @@
         setSyncText("Sincronizando com a nuvem...", "loading");
         const res = await fetch(SUPABASE_URL + "/rest/v1/cha_state?id=eq." + ROW_ID + "&select=data", {
           headers: {
-            "apikey": SUPABASE_KEY,
-            "Authorization": "Bearer " + SUPABASE_KEY
+            "apikey": SUPABASE_KEY
           }
         });
         if (!res.ok) throw new Error("Erro HTTP " + res.status);
@@ -415,7 +414,6 @@
           method: "POST",
           headers: {
             "apikey": SUPABASE_KEY,
-            "Authorization": "Bearer " + SUPABASE_KEY,
             "Content-Type": "application/json",
             "Prefer": "resolution=merge-duplicates,return=minimal"
           },
