@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chá de Panela — Davi &amp; Gabi (Setembro de 2027)</title>
+  <title>Chá de Panela — Davi & Gabi (Set/2027)</title>
   <style>
     :root {
       --bg: #faf7f4;
@@ -13,555 +13,165 @@
       --accent: #8c5a3c;
       --accent-dark: #6e452d;
       --line: #e7dfd6;
-      --ok: #266a4a;
-      --ok-bg: #ecf6f0;
-      --wa: #1f6342;
-      --wa-bg: #eef8f2;
-      --wa-line: #cbe6d5;
+      --ok: #2e6f4e;
+      --wa: #1f8a5b;
       --danger: #b42318;
-      --danger-bg: #fef3f2;
-      --danger-line: #fecdca;
     }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      min-height: 100vh;
     }
-
     header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      position: sticky; top: 0; z-index: 10;
       background: rgba(250, 247, 244, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
       padding: 14px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
     }
-
-    h1 {
-      margin: 0;
-      font-size: 1.2rem;
-      letter-spacing: -0.01em;
-    }
-
-    .sub {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
+    h1 { margin: 0; font-size: 1.15rem; }
+    .sub { font-size: 0.85rem; color: var(--muted); }
+    .sync-status { font-size: 0.78rem; margin-top: 2px; font-weight: 600; color: var(--ok); }
+    .sync-status.loading { color: var(--muted); }
+    .sync-status.err { color: var(--danger); }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
     button, .btn {
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--ink);
-      padding: 8px 13px;
-      border-radius: 10px;
-      cursor: pointer;
-      font: inherit;
-      font-size: 0.88rem;
-      font-weight: 500;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      border: 1px solid var(--line); background: var(--card); color: var(--ink);
+      padding: 8px 12px; border-radius: 10px; cursor: pointer; font-size: 0.9rem; text-decoration: none;
     }
-
-    button:hover, .btn:hover { background: #f3ece4; }
-
-    button.primary, .btn.primary {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-      font-weight: 600;
-    }
-
-    button.primary:hover, .btn.primary:hover {
-      background: var(--accent-dark);
-      border-color: var(--accent-dark);
-    }
-
-    .btn.wa {
-      background: var(--wa-bg);
-      color: var(--wa);
-      border-color: var(--wa-line);
-      font-weight: 600;
-    }
-
-    .btn.wa:hover { background: #dff2e7; }
-
-    button.danger {
-      background: var(--danger-bg);
-      color: var(--danger);
-      border-color: var(--danger-line);
-    }
-
-    button.danger:hover { background: #fee4e2; }
-
-    button.sm, .btn.sm {
-      padding: 5px 9px;
-      font-size: 0.78rem;
-      border-radius: 8px;
-    }
-
-    main {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 20px 18px 60px;
-    }
-
-    .toast {
-      display: none;
-      margin-bottom: 16px;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--wa-line);
-      background: var(--wa-bg);
-      color: var(--wa);
-      font-size: 0.88rem;
-      font-weight: 500;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .toast.show { display: flex; }
-    .toast.error {
-      border-color: var(--danger-line);
-      background: var(--danger-bg);
-      color: var(--danger);
-    }
-
+    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    button.primary:hover { background: var(--accent-dark); }
+    button.danger { background: #fef3f2; color: var(--danger); border-color: #fecdca; }
+    .btn.wa { background: #e9f7f0; color: var(--wa); border-color: #bfe7d3; font-weight: 600; }
+    main { max-width: 1180px; margin: 0 auto; padding: 20px 18px 56px; }
     .section-head { margin: 18px 0 10px; }
     .section-head h2 { margin: 0; font-size: 1.05rem; }
-    .section-head p { margin: 3px 0 0; font-size: 0.86rem; color: var(--muted); }
-
-    .quotas {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    @media (max-width: 720px) {
-      .quotas { grid-template-columns: 1fr; }
-    }
-
+    .section-head p { margin: 4px 0 0; font-size: 0.86rem; color: var(--muted); }
+    .quotas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+    @media (max-width: 720px) { .quotas { grid-template-columns: 1fr; } }
     .filters {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px;
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 18px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 12px; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; margin-bottom: 16px;
     }
-
-    @media (max-width: 720px) {
-      .filters { grid-template-columns: 1fr; }
-    }
-
+    @media (max-width: 720px) { .filters { grid-template-columns: 1fr; } }
     .filter-meta {
-      grid-column: 1 / -1;
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 0.82rem;
-      color: var(--muted);
+      grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      font-size: 0.82rem; color: var(--muted);
     }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
-      gap: 14px;
-    }
-
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 14px; }
     .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column;
     }
-
-    .card img {
-      width: 100%;
-      height: 165px;
-      object-fit: cover;
-      background: #f1ebe3;
-      display: block;
-    }
-
-    .card-body {
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-    }
-
-    .tag {
-      font-size: 0.72rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      font-weight: 600;
-    }
-
-    .title {
-      font-weight: 600;
-      font-size: 0.98rem;
-      line-height: 1.3;
-    }
-
-    .price {
-      color: var(--accent-dark);
-      font-weight: 700;
-      font-size: 0.94rem;
-    }
-
-    .pending {
-      color: var(--muted);
-      font-size: 0.86rem;
-      font-weight: 600;
-    }
-
+    .card img { width: 100%; height: 165px; object-fit: cover; background: #f1ebe3; }
+    .card-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .tag { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .title { font-weight: 600; font-size: 1rem; }
+    .price { color: var(--accent-dark); font-weight: 700; }
+    .pending { color: var(--muted); font-size: 0.88rem; font-weight: 600; }
     .reserved-badge {
-      margin-top: auto;
-      padding: 8px 10px;
-      border-radius: 9px;
-      background: var(--ok-bg);
-      color: var(--ok);
-      border: 1px solid var(--wa-line);
-      font-weight: 600;
-      text-align: center;
-      font-size: 0.85rem;
+      margin-top: auto; padding: 8px 10px; border-radius: 8px;
+      background: #eef5f0; color: var(--ok); font-weight: 600; text-align: center; font-size: 0.9rem;
     }
-
-    input, textarea, select {
-      width: 100%;
-      padding: 9px 10px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      font: inherit;
-      font-size: 0.9rem;
-      background: #fff;
-      color: var(--ink);
-    }
-
-    input:focus, textarea:focus, select:focus {
-      outline: 2px solid rgba(140, 90, 60, 0.28);
-      border-color: var(--accent);
-    }
-
-    label.field-label {
-      display: block;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .admin-panel {
-      display: none;
-      background: var(--card);
-      border: 1px solid #d7c7b7;
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 22px;
-    }
-
-    .admin-panel.active { display: block; }
-
-    .admin-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      flex-wrap: wrap;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-    }
-
-    .admin-box {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 16px;
-    }
-
-    .admin-box h3 {
-      margin: 0 0 10px;
-      font-size: 0.9rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: var(--muted);
-    }
-
-    .form-grid-5 {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr auto;
-      gap: 10px;
-      align-items: end;
-    }
-
-    .form-grid-3 {
-      display: grid;
-      grid-template-columns: 1fr 1fr auto;
-      gap: 10px;
-      align-items: end;
-    }
-
-    @media (max-width: 900px) {
-      .form-grid-5, .form-grid-3 { grid-template-columns: 1fr 1fr; }
-    }
-
-    @media (max-width: 560px) {
-      .form-grid-5, .form-grid-3 { grid-template-columns: 1fr; }
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: #fff;
-    }
-
-    .table-wrap.scroll {
-      max-height: 360px;
-      overflow-y: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.85rem;
-    }
-
-    th, td {
-      border-bottom: 1px solid var(--line);
-      padding: 9px 10px;
-      text-align: left;
-      vertical-align: middle;
-    }
-
-    thead th {
-      background: #f6f1eb;
-      color: var(--muted);
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      position: sticky;
-      top: 0;
-      z-index: 1;
-    }
-
     dialog {
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 0;
-      max-width: 500px;
-      width: calc(100% - 24px);
-      background: var(--card);
-      color: var(--ink);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+      border: 1px solid var(--line); border-radius: 16px; padding: 0;
+      max-width: 520px; width: calc(100% - 24px); background: var(--card); color: var(--ink);
     }
-
-    dialog::backdrop {
-      background: rgba(24, 19, 15, 0.5);
-      backdrop-filter: blur(2px);
+    dialog::backdrop { background: rgba(0,0,0,0.45); }
+    .modal-head { padding: 14px 18px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+    .modal-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+    input, textarea, select {
+      width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; font: inherit; background: #fff;
     }
-
-    .modal-head {
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+    .admin-panel { display: none; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 20px; }
+    .admin-panel.active { display: block; }
+    .add-box {
+      background: #f8f4ef; border: 1px solid var(--line); border-radius: 12px;
+      padding: 12px; margin: 14px 0;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; align-items: end;
     }
-
-    .modal-body {
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .pay-box {
-      background: #f5f0ea;
-      border: 1px solid var(--line);
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-    }
-
-    .pix-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 4px;
-    }
-
-    .pix-key {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.85rem;
-      font-weight: 600;
-      word-break: break-all;
-    }
-
-    .hidden { display: none !important; }
+    .admin-items { max-height: 360px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; vertical-align: middle; }
   </style>
 </head>
 <body>
   <header>
     <div>
-      <h1>Chá de Panela — Davi &amp; Gabi</h1>
+      <h1>Chá de Panela — Davi & Gabi</h1>
       <div class="sub">Setembro de 2027 • Lista colaborativa para convidados</div>
+      <div id="syncStatus" class="sync-status loading">Sincronizando com a nuvem...</div>
     </div>
     <div class="actions">
       <button type="button" id="btnHome">Voltar ao Menu Principal</button>
-      <a class="btn wa" id="waShare" href="#" target="_blank" rel="noopener noreferrer">Compartilhar no WhatsApp</a>
-      <button type="button" class="primary" id="btnOpenGroom">Área dos Noivos</button>
+      <a class="btn wa" id="waShare" target="_blank" rel="noopener">Compartilhar no WhatsApp</a>
+      <button type="button" class="primary" id="btnAdmin">Área dos Noivos</button>
     </div>
   </header>
 
   <main>
-    <div id="toastBox" class="toast" role="status">
-      <span id="toastText"></span>
-      <button type="button" class="sm" id="btnCloseToast">Fechar</button>
-    </div>
-
     <section id="adminPanel" class="admin-panel" aria-label="Área dos Noivos">
-      <div class="admin-head">
-        <div>
-          <h2 style="margin:0; font-size:1.08rem;">Área dos Noivos — Gerenciamento &amp; Compras</h2>
-          <div class="sub">Adicione produtos, configure PIX e cartão, recorte a grade 6×6 e acompanhe reservas.</div>
-        </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <h2 style="margin:0; font-size:1.05rem;">Área dos Noivos — Gerenciamento, Fotos & Compras</h2>
         <div class="actions">
           <label class="btn" style="margin:0;">
             Recortar Grade 6×6
-            <input type="file" id="gridUploadInput" accept="image/*" class="hidden" />
+            <input type="file" id="gridUpload" accept="image/*" style="display:none;" />
           </label>
           <button type="button" id="btnExportJson">Exportar JSON</button>
-          <button type="button" class="danger" id="btnResetCatalog">Repor lista padrão</button>
+          <button type="button" id="btnReset">Repor lista padrão</button>
           <button type="button" id="btnCloseAdmin">Fechar</button>
         </div>
       </div>
 
-      <div class="admin-box">
-        <h3>Adicionar Novo Produto</h3>
-        <div class="form-grid-5">
-          <div>
-            <label class="field-label" for="newProdTitle">Nome do produto *</label>
-            <input id="newProdTitle" type="text" placeholder="Ex.: Cafeteira, Air Fryer..." />
-          </div>
-          <div>
-            <label class="field-label" for="newProdCategory">Categoria</label>
-            <select id="newProdCategory">
-              <option value="Cozinha">Cozinha</option>
-              <option value="Eletro">Eletro</option>
-              <option value="Casa &amp; Quarto">Casa &amp; Quarto</option>
-              <option value="Limpeza">Limpeza</option>
-              <option value="Outros">Outros</option>
-            </select>
-          </div>
-          <div>
-            <label class="field-label" for="newProdPrice">Preço opcional (R$)</label>
-            <input id="newProdPrice" type="number" step="0.01" min="0" placeholder="Oculto" />
-          </div>
-          <div>
-            <label class="field-label" for="newProdPhoto">Foto opcional</label>
-            <label class="btn" style="width:100%; justify-content:center; margin:0; font-size:0.8rem;">
-              <span id="newProdPhotoLabel">Escolher foto</span>
-              <input id="newProdPhoto" type="file" accept="image/*" class="hidden" />
-            </label>
-          </div>
-          <div>
-            <button type="button" class="primary" id="btnAddProduct" style="width:100%;">Adicionar produto</button>
-          </div>
-        </div>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:10px; margin:12px 0;">
+        <input id="cfgPixKey" placeholder="Chave PIX (copia e cola / chave)" />
+        <input id="cfgCardLink" placeholder="Link de pagamento no cartão" />
+        <button type="button" class="primary" id="btnSaveCfg">Salvar configurações</button>
       </div>
 
-      <div class="admin-box">
-        <h3>Configurações de Pagamento</h3>
-        <div class="form-grid-3">
-          <div>
-            <label class="field-label" for="cfgPixKey">Chave PIX</label>
-            <input id="cfgPixKey" type="text" placeholder="Chave PIX (copia e cola / chave)" />
-          </div>
-          <div>
-            <label class="field-label" for="cfgCardLink">Link de pagamento no cartão</label>
-            <input id="cfgCardLink" type="url" placeholder="https://..." />
-          </div>
-          <div>
-            <button type="button" class="primary" id="btnSaveConfig" style="width:100%;">Salvar configurações</button>
-          </div>
+      <h3 style="margin:14px 0 6px; font-size:0.95rem;">Adicionar Novo Produto</h3>
+      <div class="add-box">
+        <div>
+          <label class="sub">Nome do produto</label>
+          <input id="newItemName" placeholder="Ex.: Cafeteira elétrica" />
         </div>
+        <div>
+          <label class="sub">Categoria</label>
+          <select id="newItemCat">
+            <option value="Cozinha">Cozinha</option>
+            <option value="Eletro">Eletro</option>
+            <option value="Casa & Quarto">Casa & Quarto</option>
+            <option value="Limpeza">Limpeza</option>
+            <option value="Outros">Outros</option>
+          </select>
+        </div>
+        <div>
+          <label class="sub">Preço (opcional)</label>
+          <input id="newItemPrice" type="number" step="0.01" min="0" placeholder="Oculto se vazio" />
+        </div>
+        <div>
+          <label class="sub">Foto (opcional)</label>
+          <input id="newItemPhoto" type="file" accept="image/*" style="padding:6px;" />
+        </div>
+        <button type="button" class="primary" id="btnAddItem">Adicionar produto</button>
       </div>
 
-      <div style="margin-bottom:16px;">
-        <h3 style="margin:0 0 8px; font-size:0.9rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.03em;">
-          Reservas e Contribuições
-        </h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Convidado</th>
-                <th>Item / Cota</th>
-                <th>Valor</th>
-                <th>Mensagem</th>
-              </tr>
-            </thead>
-            <tbody id="ordersBody"></tbody>
-          </table>
-        </div>
-      </div>
+      <h3 style="margin:14px 0 6px; font-size:0.95rem;">Compras / Reservas registradas</h3>
+      <table>
+        <thead><tr><th>Convidado</th><th>Item / Cota</th><th>Valor</th><th>Mensagem</th></tr></thead>
+        <tbody id="ordersBody"></tbody>
+      </table>
 
-      <div>
-        <h3 style="margin:0 0 8px; font-size:0.9rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.03em;">
-          Gerenciar Itens do Catálogo
-        </h3>
-        <div class="table-wrap scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Item</th>
-                <th>Foto</th>
-                <th>Preço (opcional)</th>
-                <th>Estado</th>
-                <th>Ação</th>
-              </tr>
-            </thead>
-            <tbody id="adminItemsBody"></tbody>
-          </table>
-        </div>
+      <h3 style="margin:16px 0 6px; font-size:0.95rem;">Fotos e preços dos itens</h3>
+      <div class="admin-items">
+        <table>
+          <thead><tr><th>#</th><th>Item</th><th>Foto</th><th>Preço (opcional)</th><th>Estado</th><th>Ação</th></tr></thead>
+          <tbody id="adminItemsBody"></tbody>
+        </table>
       </div>
     </section>
 
@@ -577,7 +187,7 @@
         <option value="all">Todas as categorias</option>
         <option value="Cozinha">Cozinha</option>
         <option value="Eletro">Eletro</option>
-        <option value="Casa &amp; Quarto">Casa &amp; Quarto</option>
+        <option value="Casa & Quarto">Casa & Quarto</option>
         <option value="Limpeza">Limpeza</option>
         <option value="Outros">Outros</option>
       </select>
@@ -598,75 +208,47 @@
   <dialog id="checkoutModal">
     <div class="modal-head">
       <strong id="modalTitle">Presentear</strong>
-      <button type="button" class="sm" id="btnCloseCheckout">✕</button>
+      <button type="button" id="btnCloseCheckout">✕</button>
     </div>
     <div class="modal-body">
-      <div id="modalPrice" class="pending">Preço a definir</div>
-      <div>
-        <label class="field-label" for="guestName">Seu nome *</label>
-        <input id="guestName" type="text" placeholder="Digite seu nome completo" />
+      <div id="modalPrice" class="pending"></div>
+      <input id="guestName" placeholder="Seu nome" required />
+      <textarea id="guestMsg" rows="2" placeholder="Deixe um recado para Davi e Gabi (opcional)"></textarea>
+      <select id="payMethod">
+        <option value="pix">PIX</option>
+        <option value="card">Cartão de Crédito</option>
+      </select>
+      <div id="pixBox" style="background:#f5f0ea; padding:12px; border-radius:10px; font-size:0.9rem;">
+        <div><strong>Chave PIX:</strong> <span id="pixDisplay"></span></div>
+        <div style="margin-top:6px; color:var(--muted);">Conclua o pagamento no seu banco e confirme a reserva abaixo.</div>
       </div>
-      <div>
-        <label class="field-label" for="guestMsg">Recado para Davi e Gabi (opcional)</label>
-        <textarea id="guestMsg" rows="2" placeholder="Deixe um recado carinhoso..."></textarea>
+      <div id="cardBox" style="display:none; background:#f5f0ea; padding:12px; border-radius:10px; font-size:0.9rem;">
+        <a id="cardLinkBtn" class="btn primary" target="_blank" rel="noopener">Abrir pagamento no cartão</a>
       </div>
-      <div>
-        <label class="field-label" for="payMethod">Forma de pagamento</label>
-        <select id="payMethod">
-          <option value="pix">PIX</option>
-          <option value="card">Cartão de Crédito</option>
-        </select>
-      </div>
-      <div id="pixBox" class="pay-box">
-        <div class="tag">Chave PIX</div>
-        <div class="pix-row">
-          <span id="pixDisplay" class="pix-key"></span>
-          <button type="button" class="sm" id="btnCopyPix">Copiar</button>
-        </div>
-        <div style="margin-top:6px; color:var(--muted); font-size:0.82rem;">
-          Conclua o pagamento no seu app bancário e confirme a reserva abaixo.
-        </div>
-      </div>
-      <div id="cardBox" class="pay-box hidden">
-        <a id="cardLinkBtn" class="btn primary" href="#" target="_blank" rel="noopener noreferrer">Abrir pagamento no cartão</a>
-      </div>
-      <button type="button" class="primary" id="btnConfirmReservation">Confirmar reserva</button>
+      <button type="button" class="primary" id="btnConfirmRes">Confirmar reserva</button>
     </div>
   </dialog>
 
   <dialog id="authModal">
     <div class="modal-head">
       <strong>Área dos Noivos</strong>
-      <button type="button" class="sm" id="btnCloseAuth">✕</button>
+      <button type="button" id="btnCloseAuth">✕</button>
     </div>
     <div class="modal-body">
-      <p style="margin:0; font-size:0.88rem; color:var(--muted);">
-        Digite a senha para acessar o painel de gerenciamento, fotos e reservas.
-      </p>
-      <div>
-        <label class="field-label" for="authPasswordInput">Senha de acesso</label>
-        <input id="authPasswordInput" type="password" placeholder="Digite a senha..." autocomplete="current-password" />
-      </div>
-      <div id="authErrorMsg" class="hidden" style="color:var(--danger); font-size:0.84rem; font-weight:500;">
-        Senha incorreta. Tente novamente.
-      </div>
-      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:4px;">
-        <button type="button" id="btnCancelAuth">Cancelar</button>
-        <button type="button" class="primary" id="btnSubmitAuth">Entrar</button>
-      </div>
+      <input id="authPassInput" type="password" placeholder="Digite a senha" />
+      <div id="authErr" style="color:var(--danger); font-size:0.85rem; display:none;">Senha incorreta.</div>
+      <button type="button" class="primary" id="btnSubmitAuth">Entrar</button>
     </div>
   </dialog>
 
   <dialog id="confirmResetModal">
     <div class="modal-head">
-      <strong>Repor lista padrão</strong>
-      <button type="button" class="sm" id="btnCloseReset">✕</button>
+      <strong>Confirmar reposição</strong>
+      <button type="button" id="btnCloseReset">✕</button>
     </div>
     <div class="modal-body">
-      <p style="margin:0; font-size:0.9rem; color:var(--muted);">
-        Tem certeza que deseja repor os 52 itens, imagens padrão e limpar todas as reservas? Esta ação não pode ser desfeita.
-      </p>
-      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:4px;">
+      <p style="margin:0; font-size:0.92rem;">Repor todos os 52 itens, imagens padrão e reservas?</p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
         <button type="button" id="btnCancelReset">Cancelar</button>
         <button type="button" class="danger" id="btnConfirmReset">Repor lista</button>
       </div>
@@ -674,668 +256,519 @@
   </dialog>
 
   <script>
-    (function () {
-      "use strict";
+    const GROOM_PASS = "240925";
+    const STORAGE_KEY = "cha_davi_gabi_sem_precos_v3";
+    const SUPABASE_URL = "https://biljwtnwehqeqeiriati.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_JlR_pVQtLA_UyQWS6UfRuQ_sBmwdJ58";
+    const ROW_ID = "main";
 
-      const GROOM_PASS = "240925";
-      const STORAGE_KEY = "cha_davi_gabi_sem_precos_v3";
+    const RAW_ITEMS = [
+      ["Porta talheres", "Cozinha"], ["Armário de cozinha", "Casa & Quarto"], ["Fogão", "Eletro"],
+      ["Microondas", "Eletro"], ["Armário", "Casa & Quarto"], ["Kit de cabides", "Casa & Quarto"],
+      ["Kit de cabides", "Casa & Quarto"], ["Rack de sala", "Casa & Quarto"], ["Cortina", "Casa & Quarto"],
+      ["Cortina", "Casa & Quarto"], ["Kit de ferramentas", "Casa & Quarto"], ["Varal", "Limpeza"],
+      ["Kit de pia para banheiro", "Casa & Quarto"], ["Kit de toalhas", "Casa & Quarto"], ["Cesto de roupa", "Limpeza"],
+      ["Kit de edredom", "Casa & Quarto"], ["Escorredor de louça", "Cozinha"], ["Kit de potes herméticos", "Cozinha"],
+      ["Kit de talheres", "Cozinha"], ["Jogo de talheres", "Cozinha"], ["Kit de copos", "Cozinha"],
+      ["Copos", "Cozinha"], ["Conjunto de pratos", "Cozinha"], ["Kit de pratos", "Cozinha"],
+      ["Pratos", "Cozinha"], ["Garrafa de café", "Cozinha"], ["Jarra", "Cozinha"],
+      ["Tigela", "Cozinha"], ["Utensílios de cozinha", "Cozinha"], ["Utensílios de cozinha", "Cozinha"],
+      ["Escorredor", "Cozinha"], ["Escorredor", "Cozinha"], ["Jogo de facas", "Cozinha"],
+      ["Panela de pressão", "Cozinha"], ["Jogo de panelas", "Cozinha"], ["Jogo de panelas", "Cozinha"],
+      ["Chaleira", "Eletro"], ["Espremedor de fruta", "Eletro"], ["Purificador de água", "Eletro"],
+      ["Televisão 43\"", "Eletro"], ["Pano e balde", "Limpeza"], ["Mop", "Limpeza"],
+      ["Vassoura e pá", "Limpeza"], ["Roupa de cama", "Casa & Quarto"], ["Kit de talheres e panela", "Cozinha"],
+      ["Toalha", "Casa & Quarto"], ["Toalha", "Casa & Quarto"], ["Kit de travesseiros", "Casa & Quarto"],
+      ["Ventilador de coluna", "Eletro"], ["Aspirador de pó", "Eletro"], ["Ferro de passar", "Eletro"],
+      ["Sanduicheira", "Eletro"]
+    ];
 
-      const RAW_ITEMS = [
-        ["Porta talheres", "Cozinha"],
-        ["Armário de cozinha", "Casa & Quarto"],
-        ["Fogão", "Eletro"],
-        ["Microondas", "Eletro"],
-        ["Armário", "Casa & Quarto"],
-        ["Kit de cabides", "Casa & Quarto"],
-        ["Kit de cabides", "Casa & Quarto"],
-        ["Rack de sala", "Casa & Quarto"],
-        ["Cortina", "Casa & Quarto"],
-        ["Cortina", "Casa & Quarto"],
-        ["Kit de ferramentas", "Casa & Quarto"],
-        ["Varal", "Limpeza"],
-        ["Kit de pia para banheiro", "Casa & Quarto"],
-        ["Kit de toalhas", "Casa & Quarto"],
-        ["Cesto de roupa", "Limpeza"],
-        ["Kit de edredom", "Casa & Quarto"],
-        ["Escorredor de louça", "Cozinha"],
-        ["Kit de potes herméticos", "Cozinha"],
-        ["Kit de talheres", "Cozinha"],
-        ["Jogo de talheres", "Cozinha"],
-        ["Kit de copos", "Cozinha"],
-        ["Copos", "Cozinha"],
-        ["Conjunto de pratos", "Cozinha"],
-        ["Kit de pratos", "Cozinha"],
-        ["Pratos", "Cozinha"],
-        ["Garrafa de café", "Cozinha"],
-        ["Jarra", "Cozinha"],
-        ["Tigela", "Cozinha"],
-        ["Utensílios de cozinha", "Cozinha"],
-        ["Utensílios de cozinha", "Cozinha"],
-        ["Escorredor", "Cozinha"],
-        ["Escorredor", "Cozinha"],
-        ["Jogo de facas", "Cozinha"],
-        ["Panela de pressão", "Cozinha"],
-        ["Jogo de panelas", "Cozinha"],
-        ["Jogo de panelas", "Cozinha"],
-        ["Chaleira", "Eletro"],
-        ["Espremedor de fruta", "Eletro"],
-        ["Purificador de água", "Eletro"],
-        ["Televisão 43\"", "Eletro"],
-        ["Pano e balde", "Limpeza"],
-        ["Mop", "Limpeza"],
-        ["Vassoura e pá", "Limpeza"],
-        ["Roupa de cama", "Casa & Quarto"],
-        ["Kit de talheres e panela", "Cozinha"],
-        ["Toalha", "Casa & Quarto"],
-        ["Toalha", "Casa & Quarto"],
-        ["Kit de travesseiros", "Casa & Quarto"],
-        ["Ventilador de coluna", "Eletro"],
-        ["Aspirador de pó", "Eletro"],
-        ["Ferro de passar", "Eletro"],
-        ["Sanduicheira", "Eletro"]
-      ];
+    const QUOTAS = [
+      { id: "cota-120", titulo: "Contribuição R$ 120", desc: "Ajuda na montagem do enxoval e recepção.", preco: 120 },
+      { id: "cota-170", titulo: "Contribuição R$ 170", desc: "Apoio direto para itens essenciais da casa.", preco: 170 },
+      { id: "cota-200", titulo: "Contribuição R$ 200", desc: "Participação especial no lar de Davi e Gabi.", preco: 200 }
+    ];
 
-      const QUOTAS = [
-        { id: "cota-120", nome: "Contribuição R$ 120", desc: "Ajuda na montagem do enxoval e recepção.", preco: 120 },
-        { id: "cota-170", nome: "Contribuição R$ 170", desc: "Apoio direto para itens essenciais da casa.", preco: 170 },
-        { id: "cota-200", nome: "Contribuição R$ 200", desc: "Participação especial no lar de Davi e Gabi.", preco: 200 }
-      ];
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ "&":"&","<":"<",">":">",'"':""","'":"'" }[m]));
+    }
 
-      function escapeHtml(value) {
-        return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
-          if (ch === "&") return "&amp;";
-          if (ch === "<") return "&lt;";
-          if (ch === ">") return "&gt;";
-          if (ch === '"') return "&quot;";
-          return "&#39;";
-        });
-      }
+    function makeSvgThumb(label, category) {
+      const safe = escapeHtml(label);
+      const cat = escapeHtml(category);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+        <rect width="600" height="400" fill="#f2ece4"/>
+        <rect x="32" y="32" width="536" height="336" rx="22" fill="#ffffff" stroke="#e3d8ca" stroke-width="3"/>
+        <text x="300" y="165" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" fill="#8c5a3c" font-weight="700">${cat}</text>
+        <text x="300" y="218" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" fill="#24211e" font-weight="600">${safe}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
 
-      function makeSvgThumb(label, category) {
-        const safeLabel = escapeHtml(label);
-        const safeCat = escapeHtml(category);
-        const svg =
-          '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">' +
-          '<rect width="600" height="400" fill="#f2ece4"/>' +
-          '<rect x="30" y="30" width="540" height="340" rx="22" fill="#ffffff" stroke="#e3d8ca" stroke-width="3"/>' +
-          '<text x="300" y="168" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" fill="#8c5a3c" font-weight="700">' + safeCat + '</text>' +
-          '<text x="300" y="218" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" fill="#24211e" font-weight="600">' + safeLabel + '</text>' +
-          '</svg>';
-        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-      }
+    function createInitialItems() {
+      return RAW_ITEMS.map(([nome, categoria], idx) => ({
+        id: "item-" + (idx + 1),
+        nome,
+        categoria,
+        preco: null,
+        foto: makeSvgThumb(nome, categoria),
+        reservado: false
+      }));
+    }
 
-      function createInitialState() {
-        return {
-          items: RAW_ITEMS.map(function (entry, idx) {
-            return {
-              id: "item-" + (idx + 1),
-              nome: entry[0],
-              categoria: entry[1],
-              preco: null,
-              foto: makeSvgThumb(entry[0], entry[1]),
-              reservado: false
-            };
-          }),
-          orders: [],
-          config: {
-            pixKey: "CONFIGURE-NA-AREA-DOS-NOIVOS",
-            cardLink: "https://example.com"
-          }
-        };
-      }
+    function getDefaultState() {
+      return {
+        items: createInitialItems(),
+        orders: [],
+        config: { pixKey: "CONFIGURE-NA-AREA-DOS-NOIVOS", cardLink: "https://example.com" }
+      };
+    }
 
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return createInitialState();
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
           const parsed = JSON.parse(raw);
-          if (!parsed || !Array.isArray(parsed.items)) return createInitialState();
-          return {
-            items: parsed.items,
-            orders: Array.isArray(parsed.orders) ? parsed.orders : [],
-            config: {
-              pixKey: (parsed.config && parsed.config.pixKey) ? parsed.config.pixKey : "CONFIGURE-NA-AREA-DOS-NOIVOS",
-              cardLink: (parsed.config && parsed.config.cardLink) ? parsed.config.cardLink : "https://example.com"
-            }
-          };
-        } catch (err) {
-          return createInitialState();
+          if (Array.isArray(parsed.items)) return parsed;
         }
-      }
+      } catch (_) {}
+      return getDefaultState();
+    }
 
-      let state = loadState();
-      let currentSelection = null;
-      let pendingNewPhoto = null;
+    let state = loadLocalState();
+    let currentSelection = null;
 
-      // DOM elements
-      const toastBox = document.getElementById("toastBox");
-      const toastText = document.getElementById("toastText");
-      const adminPanel = document.getElementById("adminPanel");
-      const quotasGrid = document.getElementById("quotasGrid");
-      const catalogGrid = document.getElementById("catalogGrid");
-      const ordersBody = document.getElementById("ordersBody");
-      const adminItemsBody = document.getElementById("adminItemsBody");
-      const waShare = document.getElementById("waShare");
-      const searchInput = document.getElementById("searchInput");
-      const categoryFilter = document.getElementById("categoryFilter");
-      const statusFilter = document.getElementById("statusFilter");
-      const countLabel = document.getElementById("countLabel");
-      const checkoutModal = document.getElementById("checkoutModal");
-      const modalTitle = document.getElementById("modalTitle");
-      const modalPrice = document.getElementById("modalPrice");
-      const guestName = document.getElementById("guestName");
-      const guestMsg = document.getElementById("guestMsg");
-      const payMethod = document.getElementById("payMethod");
-      const pixBox = document.getElementById("pixBox");
-      const cardBox = document.getElementById("cardBox");
-      const pixDisplay = document.getElementById("pixDisplay");
-      const cardLinkBtn = document.getElementById("cardLinkBtn");
-      const cfgPixKey = document.getElementById("cfgPixKey");
-      const cfgCardLink = document.getElementById("cfgCardLink");
-      const newProdTitle = document.getElementById("newProdTitle");
-      const newProdCategory = document.getElementById("newProdCategory");
-      const newProdPrice = document.getElementById("newProdPrice");
-      const newProdPhoto = document.getElementById("newProdPhoto");
-      const newProdPhotoLabel = document.getElementById("newProdPhotoLabel");
-      const authModal = document.getElementById("authModal");
-      const authPasswordInput = document.getElementById("authPasswordInput");
-      const authErrorMsg = document.getElementById("authErrorMsg");
-      const confirmResetModal = document.getElementById("confirmResetModal");
+    const syncStatus = document.getElementById("syncStatus");
+    const checkoutModal = document.getElementById("checkoutModal");
+    const authModal = document.getElementById("authModal");
+    const confirmResetModal = document.getElementById("confirmResetModal");
+    const adminPanel = document.getElementById("adminPanel");
+    const quotasGrid = document.getElementById("quotasGrid");
+    const catalogGrid = document.getElementById("catalogGrid");
+    const ordersBody = document.getElementById("ordersBody");
+    const adminItemsBody = document.getElementById("adminItemsBody");
+    const waShare = document.getElementById("waShare");
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const statusFilter = document.getElementById("statusFilter");
+    const countLabel = document.getElementById("countLabel");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalPrice = document.getElementById("modalPrice");
+    const guestName = document.getElementById("guestName");
+    const guestMsg = document.getElementById("guestMsg");
+    const payMethod = document.getElementById("payMethod");
+    const pixBox = document.getElementById("pixBox");
+    const cardBox = document.getElementById("cardBox");
+    const pixDisplay = document.getElementById("pixDisplay");
+    const cardLinkBtn = document.getElementById("cardLinkBtn");
+    const cfgPixKey = document.getElementById("cfgPixKey");
+    const cfgCardLink = document.getElementById("cfgCardLink");
 
-      function showToast(msg, isError) {
-        toastText.textContent = msg;
-        toastBox.classList.toggle("error", Boolean(isError));
-        toastBox.classList.add("show");
-      }
+    function setSyncText(msg, cls) {
+      syncStatus.textContent = msg;
+      syncStatus.className = "sync-status " + (cls || "");
+    }
 
-      function hideToast() {
-        toastBox.classList.remove("show");
-      }
-
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (err) {
-          showToast("Limite de armazenamento local atingido para imagens grandes.", true);
+    async function loadFromCloud() {
+      try {
+        setSyncText("Sincronizando com a nuvem...", "loading");
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/cha_state?id=eq.${ROW_ID}&select=data`, {
+          headers: {
+            "apikey": SUPABASE_KEY,
+            "Authorization": `Bearer ${SUPABASE_KEY}`
+          }
+        });
+        if (!res.ok) throw new Error("Erro HTTP " + res.status);
+        const rows = await res.json();
+        if (rows && rows.length > 0 && rows[0].data && Array.isArray(rows[0].data.items)) {
+          state = rows[0].data;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+          renderCatalog();
+          renderOrders();
+          if (adminPanel.classList.contains("active")) renderAdminItems();
+          setSyncText("Sincronizado em tempo real ✓", "");
+        } else {
+          await saveToCloud();
         }
+      } catch (e) {
+        console.error(e);
+        setSyncText("Modo offline (verifique a tabela cha_state no Supabase)", "err");
       }
+    }
 
-      function formatPrice(val) {
-        if (val === null || val === undefined || val === "") {
-          return "Preço a definir";
-        }
-        return "R$ " + Number(val).toFixed(2).replace(".", ",");
+    async function saveToCloud() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      try {
+        setSyncText("Salvando na nuvem...", "loading");
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/cha_state?on_conflict=id`, {
+          method: "POST",
+          headers: {
+            "apikey": SUPABASE_KEY,
+            "Authorization": `Bearer ${SUPABASE_KEY}`,
+            "Content-Type": "application/json",
+            "Prefer": "resolution=merge-duplicates,return=minimal"
+          },
+          body: JSON.stringify({
+            id: ROW_ID,
+            data: state,
+            updated_at: new Date().toISOString()
+          })
+        });
+        if (!res.ok) throw new Error("Erro ao salvar: " + res.status);
+        setSyncText("Salvo na nuvem ✓", "");
+      } catch (e) {
+        console.error(e);
+        setSyncText("Salvo localmente (erro ao sincronizar com Supabase)", "err");
       }
+    }
 
-      function compressImage(file, maxW, quality, callback) {
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function () {
-          const img = new Image();
-          img.onload = function () {
-            const canvas = document.createElement("canvas");
-            const scale = Math.min(1, maxW / img.width);
-            canvas.width = Math.max(1, Math.round(img.width * scale));
-            canvas.height = Math.max(1, Math.round(img.height * scale));
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            callback(canvas.toDataURL("image/jpeg", quality));
-          };
-          img.src = reader.result;
+    function saveState() {
+      saveToCloud();
+    }
+
+    function formatPrice(val) {
+      if (val === null || val === undefined || val === "") return "Preço a definir";
+      return "R$ " + Number(val).toFixed(2).replace(".", ",");
+    }
+
+    function renderQuotas() {
+      quotasGrid.innerHTML = QUOTAS.map(q => `
+        <div class="card">
+          <div class="card-body">
+            <div class="tag">Cota ilimitada</div>
+            <div class="title">${escapeHtml(q.titulo)}</div>
+            <div class="sub">${escapeHtml(q.desc)}</div>
+            <button type="button" class="primary" style="margin-top:auto;" data-action="quota" data-id="${q.id}">Contribuir R$ ${q.preco}</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderCatalog() {
+      const q = (searchInput.value || "").trim().toLowerCase();
+      const cat = categoryFilter.value;
+      const st = statusFilter.value;
+
+      const filtered = state.items.filter(item => {
+        const matchText = !q || item.nome.toLowerCase().includes(q) || item.categoria.toLowerCase().includes(q);
+        const matchCat = cat === "all" || item.categoria === cat;
+        const matchStatus = st === "all" || (st === "reserved" ? item.reservado : !item.reservado);
+        return matchText && matchCat && matchStatus;
+      });
+
+      countLabel.textContent = `Exibindo ${filtered.length} de ${state.items.length} itens`;
+
+      catalogGrid.innerHTML = filtered.map(item => {
+        const priceClass = item.preco == null || item.preco === "" ? "pending" : "price";
+        return `
+          <div class="card">
+            <img src="${item.foto}" alt="${escapeHtml(item.nome)}" loading="lazy" />
+            <div class="card-body">
+              <div class="tag">${escapeHtml(item.categoria)}</div>
+              <div class="title">${escapeHtml(item.nome)}</div>
+              <div class="${priceClass}">${escapeHtml(formatPrice(item.preco))}</div>
+              ${item.reservado
+                ? `<div class="reserved-badge">Presente já escolhido</div>`
+                : `<button type="button" class="primary" style="margin-top:auto;" data-action="choose" data-id="${item.id}">Escolher presente</button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join("") || `<p style="grid-column:1/-1; color:var(--muted);">Nenhum item encontrado com os filtros atuais.</p>`;
+    }
+
+    function renderOrders() {
+      ordersBody.innerHTML = state.orders.map(o => `
+        <tr>
+          <td>${escapeHtml(o.guest)}</td>
+          <td>${escapeHtml(o.itemName)}</td>
+          <td>${escapeHtml(formatPrice(o.amount))}</td>
+          <td>${escapeHtml(o.msg || "-")}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="4">Nenhuma compra registrada ainda.</td></tr>`;
+    }
+
+    function renderAdminItems() {
+      adminItemsBody.innerHTML = state.items.map((item, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td>${escapeHtml(item.nome)}</td>
+          <td>
+            <label class="btn" style="padding:4px 8px; font-size:0.78rem; margin:0;">
+              Trocar foto
+              <input type="file" accept="image/*" style="display:none;" data-action="photo" data-id="${item.id}" />
+            </label>
+          </td>
+          <td>
+            <input type="number" step="0.01" min="0" placeholder="Oculto" value="${item.preco ?? ""}" style="width:95px; padding:5px 7px;" data-action="price" data-id="${item.id}" />
+          </td>
+          <td>
+            <button type="button" style="padding:4px 8px; font-size:0.78rem;" data-action="toggle" data-id="${item.id}">
+              ${item.reservado ? "Reservado" : "Disponível"}
+            </button>
+          </td>
+          <td>
+            <button type="button" class="danger" style="padding:4px 8px; font-size:0.78rem;" data-action="delete" data-id="${item.id}">Excluir</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function openCheckout(entry) {
+      currentSelection = entry;
+      modalTitle.textContent = entry.nome;
+      modalPrice.textContent = formatPrice(entry.preco);
+      modalPrice.className = entry.preco == null || entry.preco === "" ? "pending" : "price";
+      pixDisplay.textContent = state.config.pixKey;
+      cardLinkBtn.href = state.config.cardLink;
+      guestName.value = "";
+      guestMsg.value = "";
+      payMethod.value = "pix";
+      togglePayBox();
+      checkoutModal.showModal();
+    }
+
+    function togglePayBox() {
+      const isPix = payMethod.value === "pix";
+      pixBox.style.display = isPix ? "block" : "none";
+      cardBox.style.display = isPix ? "none" : "block";
+    }
+
+    function compressImage(file, maxW, quality, cb) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          cb(canvas.toDataURL("image/jpeg", quality));
         };
-        reader.readAsDataURL(file);
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Navegação e filtros
+    document.getElementById("btnHome").addEventListener("click", () => {
+      adminPanel.classList.remove("active");
+      if (checkoutModal.open) checkoutModal.close();
+      searchInput.value = "";
+      categoryFilter.value = "all";
+      statusFilter.value = "all";
+      renderCatalog();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    searchInput.addEventListener("input", renderCatalog);
+    categoryFilter.addEventListener("change", renderCatalog);
+    statusFilter.addEventListener("change", renderCatalog);
+
+    // Cotas e Catálogo
+    quotasGrid.addEventListener("click", e => {
+      const btn = e.target.closest("button[data-action='quota']");
+      if (!btn) return;
+      const q = QUOTAS.find(x => x.id === btn.dataset.id);
+      if (q) openCheckout({ id: q.id, nome: q.titulo, preco: q.preco, isQuota: true });
+    });
+
+    catalogGrid.addEventListener("click", e => {
+      const btn = e.target.closest("button[data-action='choose']");
+      if (!btn) return;
+      const item = state.items.find(x => x.id === btn.dataset.id);
+      if (item) openCheckout({ id: item.id, nome: item.nome, preco: item.preco, isQuota: false });
+    });
+
+    // Checkout
+    document.getElementById("btnCloseCheckout").addEventListener("click", () => checkoutModal.close());
+    payMethod.addEventListener("change", togglePayBox);
+    document.getElementById("btnConfirmRes").addEventListener("click", () => {
+      const guest = guestName.value.trim();
+      if (!guest) { guestName.focus(); return; }
+      state.orders.push({
+        guest,
+        itemName: currentSelection.nome,
+        amount: currentSelection.preco,
+        msg: guestMsg.value.trim(),
+        method: payMethod.value
+      });
+      if (!currentSelection.isQuota) {
+        const target = state.items.find(i => i.id === currentSelection.id);
+        if (target) target.reservado = true;
       }
+      saveState();
+      checkoutModal.close();
+      renderCatalog();
+      renderOrders();
+      if (adminPanel.classList.contains("active")) renderAdminItems();
+    });
 
-      function renderQuotas() {
-        quotasGrid.innerHTML = QUOTAS.map(function (q) {
-          return (
-            '<div class="card">' +
-              '<div class="card-body">' +
-                '<div class="tag">Cota ilimitada</div>' +
-                '<div class="title">' + escapeHtml(q.nome) + '</div>' +
-                '<div class="sub">' + escapeHtml(q.desc) + '</div>' +
-                '<button type="button" class="primary btn-quota" data-quota-id="' + escapeHtml(q.id) + '" style="margin-top:auto;">' +
-                  'Contribuir R$ ' + q.preco +
-                '</button>' +
-              '</div>' +
-            '</div>'
-          );
-        }).join("");
+    // Auth da Área dos Noivos
+    const authPassInput = document.getElementById("authPassInput");
+    const authErr = document.getElementById("authErr");
+    document.getElementById("btnAdmin").addEventListener("click", () => {
+      authPassInput.value = "";
+      authErr.style.display = "none";
+      authModal.showModal();
+      authPassInput.focus();
+    });
+    document.getElementById("btnCloseAuth").addEventListener("click", () => authModal.close());
+    document.getElementById("btnSubmitAuth").addEventListener("click", () => {
+      if (authPassInput.value !== GROOM_PASS) {
+        authErr.style.display = "block";
+        return;
       }
+      authModal.close();
+      cfgPixKey.value = state.config.pixKey;
+      cfgCardLink.value = state.config.cardLink;
+      adminPanel.classList.add("active");
+      renderOrders();
+      renderAdminItems();
+      adminPanel.scrollIntoView({ behavior: "smooth" });
+    });
+    authPassInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") document.getElementById("btnSubmitAuth").click();
+    });
 
-      function renderCatalog() {
-        const query = searchInput.value.trim().toLowerCase();
-        const cat = categoryFilter.value;
-        const st = statusFilter.value;
+    // Ações do Painel Admin
+    document.getElementById("btnCloseAdmin").addEventListener("click", () => adminPanel.classList.remove("active"));
+    document.getElementById("btnSaveCfg").addEventListener("click", () => {
+      state.config.pixKey = cfgPixKey.value.trim() || state.config.pixKey;
+      state.config.cardLink = cfgCardLink.value.trim() || state.config.cardLink;
+      saveState();
+    });
 
-        const filtered = state.items.filter(function (item) {
-          const matchText = !query || item.nome.toLowerCase().includes(query) || item.categoria.toLowerCase().includes(query);
-          const matchCat = cat === "all" || item.categoria === cat;
-          const matchStatus = st === "all" || (st === "reserved" ? item.reservado : !item.reservado);
-          return matchText && matchCat && matchStatus;
-        });
+    document.getElementById("btnExportJson").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "cha-de-panela-davi-e-gabi.json";
+      a.click();
+    });
 
-        countLabel.textContent = "Exibindo " + filtered.length + " de " + state.items.length + " itens";
+    document.getElementById("btnReset").addEventListener("click", () => confirmResetModal.showModal());
+    document.getElementById("btnCloseReset").addEventListener("click", () => confirmResetModal.close());
+    document.getElementById("btnCancelReset").addEventListener("click", () => confirmResetModal.close());
+    document.getElementById("btnConfirmReset").addEventListener("click", () => {
+      state.items = createInitialItems();
+      state.orders = [];
+      saveState();
+      confirmResetModal.close();
+      renderCatalog();
+      renderOrders();
+      renderAdminItems();
+    });
 
-        if (filtered.length === 0) {
-          catalogGrid.innerHTML = '<p style="grid-column:1/-1; color:var(--muted);">Nenhum item encontrado com os filtros atuais.</p>';
-          return;
-        }
+    // Adicionar novo produto
+    document.getElementById("btnAddItem").addEventListener("click", () => {
+      const nome = document.getElementById("newItemName").value.trim();
+      const categoria = document.getElementById("newItemCat").value;
+      const precoRaw = document.getElementById("newItemPrice").value;
+      const file = document.getElementById("newItemPhoto").files[0];
+      if (!nome) { document.getElementById("newItemName").focus(); return; }
 
-        catalogGrid.innerHTML = filtered.map(function (item) {
-          const priceClass = (item.preco === null || item.preco === undefined || item.preco === "") ? "pending" : "price";
-          const actionHtml = item.reservado
-            ? '<div class="reserved-badge">Presente já escolhido</div>'
-            : '<button type="button" class="primary btn-choose-item" data-item-id="' + escapeHtml(item.id) + '" style="margin-top:auto;">Escolher presente</button>';
-
-          return (
-            '<article class="card">' +
-              '<img src="' + escapeHtml(item.foto) + '" alt="' + escapeHtml(item.nome) + '" loading="lazy" />' +
-              '<div class="card-body">' +
-                '<div class="tag">' + escapeHtml(item.categoria) + '</div>' +
-                '<div class="title">' + escapeHtml(item.nome) + '</div>' +
-                '<div class="' + priceClass + '">' + escapeHtml(formatPrice(item.preco)) + '</div>' +
-                actionHtml +
-              '</div>' +
-            '</article>'
-          );
-        }).join("");
-      }
-
-      function renderOrders() {
-        if (state.orders.length === 0) {
-          ordersBody.innerHTML = '<tr><td colspan="4" style="color:var(--muted); text-align:center;">Nenhuma reserva registada ainda.</td></tr>';
-          return;
-        }
-        ordersBody.innerHTML = state.orders.map(function (o) {
-          return (
-            '<tr>' +
-              '<td>' + escapeHtml(o.guest) + '</td>' +
-              '<td>' + escapeHtml(o.itemName) + '</td>' +
-              '<td>' + escapeHtml(formatPrice(o.amount)) + '</td>' +
-              '<td>' + escapeHtml(o.msg || "—") + '</td>' +
-            '</tr>'
-          );
-        }).join("");
-      }
-
-      function renderAdminItems() {
-        adminItemsBody.innerHTML = state.items.map(function (item, idx) {
-          const priceVal = (item.preco === null || item.preco === undefined) ? "" : String(item.preco);
-          return (
-            '<tr>' +
-              '<td>' + (idx + 1) + '</td>' +
-              '<td>' + escapeHtml(item.nome) + '</td>' +
-              '<td>' +
-                '<label class="btn sm" style="margin:0;">Trocar foto' +
-                  '<input type="file" accept="image/*" class="hidden input-item-photo" data-item-id="' + escapeHtml(item.id) + '" />' +
-                '</label>' +
-              '</td>' +
-              '<td>' +
-                '<input type="number" step="0.01" min="0" placeholder="Oculto" value="' + escapeHtml(priceVal) + '" class="input-item-price" data-item-id="' + escapeHtml(item.id) + '" style="width:105px; padding:5px 7px;" />' +
-              '</td>' +
-              '<td>' +
-                '<button type="button" class="sm btn-toggle-status" data-item-id="' + escapeHtml(item.id) + '">' +
-                  (item.reservado ? "Reservado" : "Disponível") +
-                '</button>' +
-              '</td>' +
-              '<td>' +
-                '<button type="button" class="sm danger btn-delete-item" data-item-id="' + escapeHtml(item.id) + '">Excluir</button>' +
-              '</td>' +
-            '</tr>'
-          );
-        }).join("");
-      }
-
-      function openCheckout(selection) {
-        currentSelection = selection;
-        modalTitle.textContent = selection.nome;
-        modalPrice.textContent = formatPrice(selection.preco);
-        modalPrice.className = (selection.preco === null || selection.preco === undefined || selection.preco === "") ? "pending" : "price";
-        pixDisplay.textContent = state.config.pixKey;
-        cardLinkBtn.href = state.config.cardLink;
-        guestName.value = "";
-        guestMsg.value = "";
-        payMethod.value = "pix";
-        togglePayBox();
-        checkoutModal.showModal();
-      }
-
-      function togglePayBox() {
-        const isPix = payMethod.value === "pix";
-        pixBox.classList.toggle("hidden", !isPix);
-        cardBox.classList.toggle("hidden", isPix);
-      }
-
-      function confirmReservation() {
-        if (!currentSelection) return;
-        const guest = guestName.value.trim();
-        if (!guest) {
-          showToast("Indique o seu nome para confirmar a reserva.", true);
-          guestName.focus();
-          return;
-        }
-        state.orders.unshift({
-          guest: guest,
-          itemName: currentSelection.nome,
-          amount: currentSelection.preco,
-          msg: guestMsg.value.trim(),
-          method: payMethod.value
-        });
-        if (!currentSelection.isQuota) {
-          const target = state.items.find(function (i) { return i.id === currentSelection.id; });
-          if (target) target.reservado = true;
-        }
-        saveState();
-        checkoutModal.close();
-        renderCatalog();
-        renderOrders();
-        renderAdminItems();
-        showToast("Reserva confirmada com sucesso para " + guest + "!", false);
-      }
-
-      function copyPixKey() {
-        const area = document.createElement("textarea");
-        area.value = state.config.pixKey || "";
-        document.body.appendChild(area);
-        area.select();
-        try {
-          document.execCommand("copy");
-          showToast("Chave PIX copiada!", false);
-        } catch (err) {
-          showToast("Selecione e copie a chave PIX exibida.", true);
-        }
-        document.body.removeChild(area);
-      }
-
-      function goHome() {
-        adminPanel.classList.remove("active");
-        if (checkoutModal.open) checkoutModal.close();
-        searchInput.value = "";
-        categoryFilter.value = "all";
-        statusFilter.value = "all";
-        renderCatalog();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      function openGroomAuth() {
-        authPasswordInput.value = "";
-        authErrorMsg.classList.add("hidden");
-        if (typeof authModal.showModal === "function") {
-          authModal.showModal();
-        } else {
-          authModal.setAttribute("open", "");
-        }
-        setTimeout(function () {
-          authPasswordInput.focus();
-        }, 50);
-      }
-
-      function submitGroomAuth() {
-        const pass = authPasswordInput.value.trim();
-        if (pass !== GROOM_PASS) {
-          authErrorMsg.classList.remove("hidden");
-          authPasswordInput.focus();
-          authPasswordInput.select();
-          return;
-        }
-        authErrorMsg.classList.add("hidden");
-        if (typeof authModal.close === "function") {
-          authModal.close();
-        } else {
-          authModal.removeAttribute("open");
-        }
-        cfgPixKey.value = state.config.pixKey;
-        cfgCardLink.value = state.config.cardLink;
-        adminPanel.classList.add("active");
-        renderOrders();
-        renderAdminItems();
-        adminPanel.scrollIntoView({ behavior: "smooth" });
-      }
-
-      function addNewProduct() {
-        const nome = newProdTitle.value.trim();
-        if (!nome) {
-          showToast("Informe o nome do produto.", true);
-          newProdTitle.focus();
-          return;
-        }
-        const categoria = newProdCategory.value;
-        const rawPrice = newProdPrice.value.trim();
-        const parsedPrice = rawPrice === "" ? null : Number(rawPrice);
-        const preco = (parsedPrice !== null && Number.isFinite(parsedPrice) && parsedPrice >= 0) ? parsedPrice : null;
-
+      const finalize = (fotoData) => {
         state.items.push({
-          id: "item-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
-          nome: nome,
-          categoria: categoria,
-          preco: preco,
-          foto: pendingNewPhoto || makeSvgThumb(nome, categoria),
+          id: "item-" + Date.now(),
+          nome,
+          categoria,
+          preco: precoRaw === "" ? null : Number(precoRaw),
+          foto: fotoData || makeSvgThumb(nome, categoria),
           reservado: false
         });
-
-        newProdTitle.value = "";
-        newProdPrice.value = "";
-        newProdCategory.value = "Cozinha";
-        newProdPhoto.value = "";
-        newProdPhotoLabel.textContent = "Escolher foto";
-        pendingNewPhoto = null;
-
+        document.getElementById("newItemName").value = "";
+        document.getElementById("newItemPrice").value = "";
+        document.getElementById("newItemPhoto").value = "";
         saveState();
         renderCatalog();
         renderAdminItems();
-        showToast('Produto "' + nome + '" adicionado ao catálogo!', false);
-      }
+      };
 
-      function exportJson() {
-        try {
-          const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          a.href = url;
-          a.download = "cha-davi-gabi-backup.json";
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-          showToast("Backup JSON exportado!", false);
-        } catch (err) {
-          showToast("Não foi possível exportar o JSON.", true);
-        }
-      }
+      if (file) compressImage(file, 480, 0.72, finalize);
+      else finalize(null);
+    });
 
-      function handleGridUpload(file) {
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function () {
-          const img = new Image();
-          img.onload = function () {
-            const cols = 6;
-            const rows = 6;
-            const cellW = img.width / cols;
-            const cellH = img.height / rows;
-            const limit = Math.min(cols * rows, state.items.length);
-            for (let i = 0; i < limit; i++) {
-              const c = i % cols;
-              const r = Math.floor(i / cols);
-              const canvas = document.createElement("canvas");
-              canvas.width = 360;
-              canvas.height = 260;
-              canvas.getContext("2d").drawImage(img, c * cellW, r * cellH, cellW, cellH, 0, 0, 360, 260);
-              state.items[i].foto = canvas.toDataURL("image/jpeg", 0.74);
-            }
-            saveState();
-            renderCatalog();
-            showToast("Grade 6×6 recortada e aplicada aos primeiros " + limit + " itens!", false);
-          };
-          img.src = reader.result;
-        };
-        reader.readAsDataURL(file);
-      }
-
-      // Wire up event listeners
-      document.getElementById("btnHome").addEventListener("click", goHome);
-      document.getElementById("btnOpenGroom").addEventListener("click", openGroomAuth);
-      document.getElementById("btnCloseAdmin").addEventListener("click", function () {
-        adminPanel.classList.remove("active");
-      });
-      document.getElementById("btnCloseToast").addEventListener("click", hideToast);
-      document.getElementById("btnCloseCheckout").addEventListener("click", function () {
-        checkoutModal.close();
-      });
-      document.getElementById("btnCopyPix").addEventListener("click", copyPixKey);
-      document.getElementById("btnConfirmReservation").addEventListener("click", confirmReservation);
-      document.getElementById("btnAddProduct").addEventListener("click", addNewProduct);
-      document.getElementById("btnExportJson").addEventListener("click", exportJson);
-
-      document.getElementById("btnSaveConfig").addEventListener("click", function () {
-        state.config.pixKey = cfgPixKey.value.trim() || state.config.pixKey;
-        state.config.cardLink = cfgCardLink.value.trim() || state.config.cardLink;
-        saveState();
-        showToast("Configurações guardadas com sucesso!", false);
-      });
-
-      document.getElementById("btnResetCatalog").addEventListener("click", function () {
-        if (typeof confirmResetModal.showModal === "function") {
-          confirmResetModal.showModal();
-        } else {
-          confirmResetModal.setAttribute("open", "");
-        }
-      });
-
-      document.getElementById("btnCloseAuth").addEventListener("click", function () {
-        authModal.close();
-      });
-      document.getElementById("btnCancelAuth").addEventListener("click", function () {
-        authModal.close();
-      });
-      document.getElementById("btnSubmitAuth").addEventListener("click", submitGroomAuth);
-      authPasswordInput.addEventListener("keydown", function (e) {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          submitGroomAuth();
-        }
-      });
-
-      document.getElementById("btnCloseReset").addEventListener("click", function () {
-        confirmResetModal.close();
-      });
-      document.getElementById("btnCancelReset").addEventListener("click", function () {
-        confirmResetModal.close();
-      });
-      document.getElementById("btnConfirmReset").addEventListener("click", function () {
-        confirmResetModal.close();
-        state = createInitialState();
-        saveState();
-        renderCatalog();
-        renderOrders();
-        renderAdminItems();
-        showToast("Lista padrão reposta.", false);
-      });
-
-      newProdPhoto.addEventListener("change", function (e) {
-        const file = e.target.files && e.target.files[0];
-        if (!file) {
-          pendingNewPhoto = null;
-          newProdPhotoLabel.textContent = "Escolher foto";
-          return;
-        }
-        newProdPhotoLabel.textContent = "Carregando...";
-        compressImage(file, 480, 0.78, function (dataUrl) {
-          pendingNewPhoto = dataUrl;
-          newProdPhotoLabel.textContent = file.name.slice(0, 16);
-        });
-      });
-
-      document.getElementById("gridUploadInput").addEventListener("change", function (e) {
-        const file = e.target.files && e.target.files[0];
-        handleGridUpload(file);
-        e.target.value = "";
-      });
-
-      payMethod.addEventListener("change", togglePayBox);
-      searchInput.addEventListener("input", renderCatalog);
-      categoryFilter.addEventListener("change", renderCatalog);
-      statusFilter.addEventListener("change", renderCatalog);
-
-      quotasGrid.addEventListener("click", function (e) {
-        const btn = e.target.closest(".btn-quota");
-        if (!btn) return;
-        const id = btn.getAttribute("data-quota-id");
-        const quota = QUOTAS.find(function (q) { return q.id === id; });
-        if (!quota) return;
-        openCheckout({ id: quota.id, nome: quota.nome, preco: quota.preco, isQuota: true });
-      });
-
-      catalogGrid.addEventListener("click", function (e) {
-        const btn = e.target.closest(".btn-choose-item");
-        if (!btn) return;
-        const id = btn.getAttribute("data-item-id");
-        const item = state.items.find(function (i) { return i.id === id; });
-        if (!item || item.reservado) return;
-        openCheckout({ id: item.id, nome: item.nome, preco: item.preco, isQuota: false });
-      });
-
-      adminItemsBody.addEventListener("click", function (e) {
-        const toggleBtn = e.target.closest(".btn-toggle-status");
-        if (toggleBtn) {
-          const id = toggleBtn.getAttribute("data-item-id");
-          const item = state.items.find(function (i) { return i.id === id; });
-          if (!item) return;
+    // Tabela de itens no admin
+    adminItemsBody.addEventListener("click", e => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const id = btn.dataset.id;
+      if (btn.dataset.action === "toggle") {
+        const item = state.items.find(i => i.id === id);
+        if (item) {
           item.reservado = !item.reservado;
           saveState();
           renderCatalog();
           renderAdminItems();
-          return;
         }
-        const deleteBtn = e.target.closest(".btn-delete-item");
-        if (deleteBtn) {
-          const id = deleteBtn.getAttribute("data-item-id");
-          const idx = state.items.findIndex(function (i) { return i.id === id; });
-          if (idx === -1) return;
-          const removed = state.items.splice(idx, 1)[0];
-          saveState();
-          renderCatalog();
-          renderAdminItems();
-          showToast('Produto "' + removed.nome + '" excluído.', false);
-        }
-      });
+      } else if (btn.dataset.action === "delete") {
+        state.items = state.items.filter(i => i.id !== id);
+        saveState();
+        renderCatalog();
+        renderAdminItems();
+      }
+    });
 
-      adminItemsBody.addEventListener("change", function (e) {
-        const priceInput = e.target.closest(".input-item-price");
-        if (priceInput) {
-          const id = priceInput.getAttribute("data-item-id");
-          const item = state.items.find(function (i) { return i.id === id; });
-          if (!item) return;
-          item.preco = priceInput.value === "" ? null : Number(priceInput.value);
+    adminItemsBody.addEventListener("change", e => {
+      const el = e.target;
+      const id = el.dataset.id;
+      if (!id) return;
+      if (el.dataset.action === "price") {
+        const item = state.items.find(i => i.id === id);
+        if (item) {
+          item.preco = el.value === "" ? null : Number(el.value);
           saveState();
           renderCatalog();
-          return;
         }
-        const photoInput = e.target.closest(".input-item-photo");
-        if (photoInput) {
-          const file = photoInput.files && photoInput.files[0];
-          const id = photoInput.getAttribute("data-item-id");
-          if (!file) return;
-          compressImage(file, 480, 0.78, function (dataUrl) {
-            const item = state.items.find(function (i) { return i.id === id; });
-            if (!item) return;
+      } else if (el.dataset.action === "photo" && el.files && el.files[0]) {
+        compressImage(el.files[0], 480, 0.72, dataUrl => {
+          const item = state.items.find(i => i.id === id);
+          if (item) {
             item.foto = dataUrl;
             saveState();
             renderCatalog();
-            showToast('Foto de "' + item.nome + '" atualizada!', false);
-          });
-        }
-      });
+          }
+        });
+      }
+    });
 
-      // Share link & initial render
-      const shareText = encodeURIComponent("Chá de Panela do Davi e da Gabi (Setembro de 2027)! Escolha o nosso presente: " + window.location.href);
-      waShare.href = "https://wa.me/?text=" + shareText;
+    // Recortar Grade 6x6
+    document.getElementById("gridUpload").addEventListener("change", e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const cols = 6, rows = 6;
+          const cellW = img.width / cols;
+          const cellH = img.height / rows;
+          for (let i = 0; i < Math.min(36, state.items.length); i++) {
+            const c = i % cols;
+            const r = Math.floor(i / cols);
+            const canvas = document.createElement("canvas");
+            canvas.width = 320;
+            canvas.height = 230;
+            canvas.getContext("2d").drawImage(img, c * cellW, r * cellH, cellW, cellH, 0, 0, 320, 230);
+            state.items[i].foto = canvas.toDataURL("image/jpeg", 0.68);
+          }
+          saveState();
+          renderCatalog();
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
 
-      renderQuotas();
-      renderCatalog();
-      renderOrders();
-    })();
+    const shareText = encodeURIComponent("Chá de Panela do Davi e da Gabi (Set/2027)! Escolha o nosso presente: " + location.href);
+    waShare.href = "https://wa.me/?text=" + shareText;
+
+    renderQuotas();
+    renderCatalog();
+    renderOrders();
+    loadFromCloud();
   </script>
 </body>
 </html>
