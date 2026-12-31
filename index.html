@@ -299,19 +299,23 @@
     .replaceAll(String.fromCharCode(39), "&#39;");
 }
 
+function makeSvgThumb(label, category) {
+  const safe = escapeHtml(label);
+  const cat = escapeHtml(category);
+  const svg =
+    "<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'>" +
+    "<rect width='600' height='400' fill='#f2ece4'/>" +
+    "<rect x='32' y='32' width='536' height='336' rx='22' fill='#ffffff' stroke='#e3d8ca' stroke-width='3'/>" +
+    "<text x='300' y='165' text-anchor='middle' font-family='system-ui, sans-serif' font-size='20' fill='#8c5a3c' font-weight='700'>" + cat + "</text>" +
+    "<text x='300' y='218' text-anchor='middle' font-family='system-ui, sans-serif' font-size='28' fill='#24211e' font-weight='600'>" + safe + "</text>" +
+    "</svg>";
 
+  const bytes = new TextEncoder().encode(svg);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return "data:image/svg+xml;base64," + btoa(bin);
+}
 
-    function makeSvgThumb(label, category) {
-      const safe = escapeHtml(label);
-      const cat = escapeHtml(category);
-      const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'>" +
-        "<rect width='600' height='400' fill='#f2ece4'/>" +
-        "<rect x='32' y='32' width='536' height='336' rx='22' fill='#ffffff' stroke='#e3d8ca' stroke-width='3'/>" +
-        "<text x='300' y='165' text-anchor='middle' font-family='system-ui, sans-serif' font-size='20' fill='#8c5a3c' font-weight='700'>" + cat + "</text>" +
-        "<text x='300' y='218' text-anchor='middle' font-family='system-ui, sans-serif' font-size='28' fill='#24211e' font-weight='600'>" + safe + "</text>" +
-        "</svg>";
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-    }
 
     function createInitialItems() {
       return RAW_ITEMS.map(function(pair, idx) {
@@ -458,12 +462,14 @@ async function saveToCloud() {
       countLabel.textContent = "Exibindo " + filtered.length + " de " + state.items.length + " itens";
 
       catalogGrid.innerHTML = filtered.map(function(item) {
+        const fallbackSrc = makeSvgThumb(item.nome, item.categoria);
+        const imgSrc = item.foto && item.foto.startsWith("data:image/") ? item.foto : fallbackSrc;
         const priceClass = item.preco == null || item.preco === "" ? "pending" : "price";
         const actionHtml = item.reservado
           ? "<div class='reserved-badge'>Presente já escolhido</div>"
           : "<button type='button' class='primary' style='margin-top:auto;' data-action='choose' data-id='" + item.id + "'>Escolher presente</button>";
         return "<div class='card'>" +
-          "<img src='" + item.foto + "' alt='" + escapeHtml(item.nome) + "' loading='lazy' />" +
+          "<img src='" + imgSrc + "' alt='" + escapeHtml(item.nome) + "' loading='lazy' onerror=\"this.onerror=null;this.src='" + fallbackSrc + "';\" />" +
           "<div class='card-body'>" +
           "<div class='tag'>" + escapeHtml(item.categoria) + "</div>" +
           "<div class='title'>" + escapeHtml(item.nome) + "</div>" +
